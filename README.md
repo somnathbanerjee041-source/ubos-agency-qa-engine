@@ -10,43 +10,37 @@ UBOS is an evidence-backed Quality Assurance and revision engine that helps smal
 - **What "Finished" Looks Like:** A working browser prototype with testable scenarios (`TEST 1`, `TEST 2`, `TEST 3`), Layer 3 audit trail logging, and human approval or revision controls.
 
 ## 2. How to Install
-1. Clone or download this public repository (`ubos-agency-qa-engine`).
-2. Keep local environment/API secrets out of source control (refer to `.env.example` and `.gitignore`).
-3. Obtain a Google Gemini API key from Google AI Studio if running Live Gemini mode (the app also includes internal test modes and browser `sessionStorage` key handling).
+1. Clone or download this public repository (`ubos-agency-qa-engine`) and install dependencies with `npm install`.
+2. Obtain a Google Gemini API key from Google AI Studio if you want to run **Live Gemini** mode (optional — the built-in `TEST 1`, `TEST 2`, and `TEST 3` internal test modes work without an API key).
+3. Never commit `.env` or real API keys to source control (refer to `.env.example` and `.gitignore`).
 
-## 3. How to Run
-1. Open the project/app in a browser (via Google AI Studio preview or local dev/build setup using `index.html` and project files).
-2. Enter a Gemini API key in the session input if using Live Gemini mode, or select a test scenario/mode.
-3. Run the UBOS QA audit, review the findings and revision checklist, and click the Human-in-the-Loop approval/revision action to record the outcome in the audit trail.
-
-## Setup & Run
+## 3. Setup & Run
 1. **Install dependencies:**
    ```bash
    npm install
    ```
-2. **Configure environment variables:**
-   Copy `.env.example` to `.env` and replace the placeholder value with your key (never commit `.env` or real API keys):
+2. **Configure environment variables (local):**
+   Copy `.env.example` to `.env` and set `GEMINI_API_KEY` to your Gemini API key (`APP_URL` is optional locally and injected automatically in AI Studio):
    ```bash
    cp .env.example .env
    ```
-   In `.env`, set:
-   - `GEMINI_API_KEY` — your Gemini API key (required for Live Gemini mode)
-   - `APP_URL` — optional locally (injected automatically by AI Studio at runtime)
-3. **Start the local server:**
+   *In Google AI Studio:* add `GEMINI_API_KEY` in **Settings > Secrets** instead of creating a local `.env` file. The key is read server-side only by `server.ts` and never sent to the browser.
+3. **Start the app:**
    ```bash
    npm run dev
    ```
-   This runs `tsx server.ts` and serves the app at `http://localhost:3000`.
-   For a production build, run `npm run build` followed by `npm run preview` (or `npm start`). Run `npm run lint` to type-check with `tsc --noEmit`.
-4. **AI Studio & Live Gemini note:**
-   In Google AI Studio, configure `GEMINI_API_KEY` in **Settings > Secrets**. In the current server-proxy build, Live Gemini mode reads `GEMINI_API_KEY` server-side only (from `.env` locally or Secrets in AI Studio) rather than from a browser session input; Layer 1 checks and Internal Test Mode still work without a key.
+   Opens the dev server (`tsx server.ts`) at `http://localhost:3000`.
+   - **Production build & run:** `npm run build`, then `npm run preview` (or `npm start`)
+   - **Type-check:** `npm run lint`
+4. **Run an audit:**
+   Open `http://localhost:3000`, run a QA audit in **Live Gemini** mode (requires `GEMINI_API_KEY`) or run the built-in `TEST 1` / `TEST 2` / `TEST 3` scenarios in Internal Test Mode (no API key required). Review the findings and revision checklist, then click the Human-in-the-Loop approval or revision action to record the outcome in the audit trail.
 
 ## 4. AI Tools, Models & Libraries Used
-- **AI Model:** Google Gemini (`gemini-2.5-flash`).
-- **AI Tools & Assistants:** Google AI Studio and Gemini.
-- **Tech Stack & Files:** HTML5 (`index.html`), TypeScript/JavaScript (`src`, `tsconfig.json`), Vite (`vite.config.ts`), `package.json`, and `metadata.json`.
+- **AI Model:** Google Gemini `gemini-2.5-flash` (configured in `server.ts` via `@google/genai`, with automatic `gemini-3.1-flash-lite` compatibility fallback if `gemini-2.5-flash` returns 404).
+- **AI Tools & Platforms:** Google AI Studio and Gemini API.
+- **Tech Stack & Key Files:** HTML5 + vanilla JavaScript + Tailwind CSS (`index.html`), Express + TypeScript/`tsx` server proxy (`server.ts`), `@google/genai`, `dotenv`, Vite (`vite.config.ts`), `tsconfig.json`, `package.json`, and `metadata.json`.
 
 ## 5. What We Would Add Next
 - Direct video/audio timeline inspection for editors and automated multi-channel brief ingestion.
-- Backend proxy/authentication and team role permissions for multi-user agency workspaces.
-- Webhook/workflow integrations (such as Slack, Notion, or drive sync) with human approval gates.
+- User authentication and team role permissions for multi-user agency workspaces.
+- Webhook/workflow integrations (such as Slack, Notion, or Drive sync) with human approval gates.
