@@ -10,7 +10,7 @@ UBOS is an evidence-backed Quality Assurance and revision engine that helps smal
 - **What "Finished" Looks Like:** A working browser prototype with testable scenarios (`TEST 1`, `TEST 2`, `TEST 3`), Layer 3 audit trail logging, and human approval or revision controls.
 
 ## 2. How to Install
-1. Clone or download this public repository (`ubos-agency-qa-engine`) and install dependencies with `npm install`.
+1. Clone or download this public repository (`ubos-agency-qa-engine`).
 2. Obtain a Google Gemini API key from Google AI Studio if you want to run **Live Gemini** mode (optional — the built-in `TEST 1`, `TEST 2`, and `TEST 3` internal test modes work without an API key).
 3. Never commit `.env` or real API keys to source control (refer to `.env.example` and `.gitignore`).
 
