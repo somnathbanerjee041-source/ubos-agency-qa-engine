@@ -19,6 +19,28 @@ UBOS is an evidence-backed Quality Assurance and revision engine that helps smal
 2. Enter a Gemini API key in the session input if using Live Gemini mode, or select a test scenario/mode.
 3. Run the UBOS QA audit, review the findings and revision checklist, and click the Human-in-the-Loop approval/revision action to record the outcome in the audit trail.
 
+## Setup & Run
+1. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+2. **Configure environment variables:**
+   Copy `.env.example` to `.env` and replace the placeholder value with your key (never commit `.env` or real API keys):
+   ```bash
+   cp .env.example .env
+   ```
+   In `.env`, set:
+   - `GEMINI_API_KEY` — your Gemini API key (required for Live Gemini mode)
+   - `APP_URL` — optional locally (injected automatically by AI Studio at runtime)
+3. **Start the local server:**
+   ```bash
+   npm run dev
+   ```
+   This runs `tsx server.ts` and serves the app at `http://localhost:3000`.
+   For a production build, run `npm run build` followed by `npm run preview` (or `npm start`). Run `npm run lint` to type-check with `tsc --noEmit`.
+4. **AI Studio & Live Gemini note:**
+   In Google AI Studio, configure `GEMINI_API_KEY` in **Settings > Secrets**. In the current server-proxy build, Live Gemini mode reads `GEMINI_API_KEY` server-side only (from `.env` locally or Secrets in AI Studio) rather than from a browser session input; Layer 1 checks and Internal Test Mode still work without a key.
+
 ## 4. AI Tools, Models & Libraries Used
 - **AI Model:** Google Gemini (`gemini-2.5-flash`).
 - **AI Tools & Assistants:** Google AI Studio and Gemini.
